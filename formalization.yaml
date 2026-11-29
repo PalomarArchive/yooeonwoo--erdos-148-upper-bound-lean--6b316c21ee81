@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Upper Bound for Erdős Problem 148 (Elsholtz–Planitzer 2021) in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization of the Elsholtz–Planitzer (2021)
+    upper bound for Erdős Problem 148 on the number F(k) of representations of 1 as a sum of k
+    distinct unit fractions: F(k) <= c_0^((1/5 + o(1)) 2^k), where c_0 = sup_n u_n^(1/2^n) is
+    the Sylvester-sequence constant (square of Vardi's constant). In fact our proof proves
+    explicit finiteness of the solution set and establishes the sharper eventual bound
+    F(k) <= c_0^((1/5) 2^k) (via exponent 17/96 < 1/5) directly from Curtiss's theorem, an
+    elementary divisor bound, and 3-term/4-term Egyptian fraction parametrizations. Matches
+    Erdos148.F, Erdos148.u, Erdos148.c₀, and Erdos148.erdos_148.variants.upper_bound from
+    google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/148.lean) verbatim.
+  authors:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D68", "11A67"]
+
+sources:
+  - title: "Sums of four and more unit fractions and approximate parametrizations"
+    authors:
+      - "Christian Elsholtz"
+      - "Stefan Planitzer"
+    id: "doi:10.1112/blms.12451"
+    type: "paper"
+    location: "https://doi.org/10.1112/blms.12451"
+    relationship: "formalizes"
+    note: >-
+      Establishes F(k) <= c_0^((1/5 + o(1)) 2^k) in Corollary 3(2) (Bull. Lond. Math. Soc. 53,
+      2021, 695-709). Our formalization proves the same target inequality (in fact with
+      exponent 17/96 < 1/5 and explicit finiteness of the counted solution sets) via Curtiss's
+      Sylvester-sequence lower bound, an elementary divisor bound, and 3-term/4-term Egyptian
+      fraction counting.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On Kellogg's Diophantine problem"
+    authors:
+      - "D. R. Curtiss"
+    id: "doi:10.2307/2299023"
+    type: "paper"
+    location: "https://doi.org/10.2307/2299023"
+    relationship: "background"
+    note: >-
+      Proves the extremal Sylvester-sequence lower bound 1 - sum_{i=1}^r 1/x_i >= 1/u_r used
+      to bound prefix denominators and prove explicit finiteness of the solution sets.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/ErdosProblems/148.lean"
+    relationship: "builds-on"
+    note: >-
+      Matches Erdos148.F, Erdos148.u, Erdos148.c₀, and Erdos148.erdos_148.variants.upper_bound
+      verbatim.
+
+status:
+  scope: >-
+    Proves Erdos148.erdos_148.variants.upper_bound unconditionally (including explicit
+    finiteness of the counted solution sets, without using any infinite-ncard shortcut) without
+    sorry, native_decide, or custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon"]
+      framework: "AI-assisted Lean 4 formalization"
+      tool_setup: >-
+        From-scratch 2,200-line Lean 4 formalization under human direction using Gemini 4 Neon:
+        Sylvester-sequence constant c_0 properties, Curtiss's theorem via Abel summation and
+        AM-GM, elementary divisor bound tau(N) <<_delta N^delta, 3-term Egyptian fraction
+        parametrization bound (n/m)^(2/3) n^(13 delta), 4-term bound C_4 n^(11/6) with explicit
+        finiteness, and prefix-splitting at r = k - 4 yielding F(k) <= c_0^((17/96 + o(1)) 2^k)
+        <= c_0^((1/5) 2^k); Lean 4.35.0-rc2 packaging, originality audit, and independent
+        verification by Eonwoo Yoo with Gemini 4 Neon.
+      cost:
+        wall_time: "completed on 2026-11-29"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac and GitHub Actions"
+      prompting_notes: >-
+        Human maintainer supplied the upstream Formal Conjectures statement and proof blueprint,
+        enforced strict originality and standard-axiom constraints, and ran independent Lean
+        kernel, leanchecker, and comparator verification.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed with AI assistance under human direction and verified mechanically by Lean 4,
+    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
+
+fidelity:
+  divergences: >-
+    Erdos148.F, Erdos148.u, Erdos148.c₀, and Erdos148.erdos_148.variants.upper_bound match
+    google-deepmind/formal-conjectures verbatim in namespace and type. The counted solution
+    sets are proved finite explicitly (via covering by an explicit Finset); no infinite-ncard
+    vacuity is ever invoked.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
+    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
+    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "Erdos148"
+  statements:
+    - source: "Elsholtz–Planitzer (2021) / FormalConjectures ErdosProblems/148.lean"
+      lean: "Erdos148.erdos_148.variants.upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match; proves explicit finiteness and F(k) <= c_0^((1/5) 2^k) eventually with standard axioms only."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  from Google DeepMind's Formal Conjectures repository (Apache-2.0).
